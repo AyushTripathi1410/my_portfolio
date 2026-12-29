@@ -130,15 +130,9 @@ nav {
 nav .w {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
   min-height: 64px;
-}
-nav b {
-  font:
-    700 22px Gabarito,
-    Geist,
-    sans-serif;
 }
 nav div div {
   display: flex;
@@ -240,14 +234,6 @@ h1 {
   }
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 520px) {
-  nav b {
-    display: none;
-  }
-  nav .w {
-    justify-content: center;
   }
 }
 section.s {

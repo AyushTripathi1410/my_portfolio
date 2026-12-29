@@ -7,6 +7,8 @@
       name="claude:search"
       content="Interactive personal portfolio website of Ayush Tripathi, a final-year computer science student. Dark plum page that opens with a 3D board where visitors place walls and a graph search finds the shortest path. Each project has a small playable demo and tabs for how it works, tech stack and decisions. Also: developer portfolio, personal site, online resume."
     />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/favicon-180.png" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
@@ -21,7 +23,6 @@
   <body>
     <nav aria-label="Main">
       <div class="w">
-        <b>Ayush</b>
         <div id="nav">
           <a href="#projects">Projects</a><a href="#work">Work</a><a href="#skills">Skills</a
           ><a href="#contact">Contact</a>
@@ -356,8 +357,8 @@
                   users and feedback, and approves each booking.
                 </p>
                 <p>
-                  It's a rebuild of an earlier PHP and MySQL version. Moving it to Node.js and MongoDB was a
-                  chance to fix real problems, such as admin pages that anyone with the link could open.
+                  The customer and admin sides are separate, each with its own login. The server checks every
+                  request, so nobody can open an admin page just by guessing its link.
                 </p>
                 <img
                   src="images/car-rental.webp"
