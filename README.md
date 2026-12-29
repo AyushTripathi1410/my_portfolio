@@ -19,7 +19,7 @@ Then go to <http://localhost:8000>.
 | Opening board | Visitors place walls, and a breadth-first search finds the shortest path | `js/board.js` |
 | Candidate Data Transformer | Groups 8 records into people with name similarity and Union-Find | `js/merge-demo.js` |
 | VulnScanner AI | Runs simple checks on made-up website replies | `js/scanner-demo.js` |
-| Car Rental Platform | Compares a full scan with a compound index | `js/index-demo.js` |
+| Car Rental Platform | Shows how two approvals for one car are kept apart | `js/booking-demo.js` |
 | Skills | Shows where each skill was used | `js/skills.js` |
 | Tabs | Used in the projects and the work section | `js/tabs.js` |
 | Copy buttons and menu | Copies contact details and highlights the current section | `js/page.js` |

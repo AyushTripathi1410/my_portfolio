@@ -322,76 +322,114 @@
             <div>
               <h3>Car Rental Platform</h3>
               <p>
-                A full-stack rental platform with secure login, booking, inventory and payment APIs, and
-                database queries tuned for speed.
+                A rental website where customers book cars and an admin approves them. It never gives the same
+                car to two people, even when both requests arrive at the same moment.
               </p>
+            </div>
+            <div class="acts">
+              <a class="btn full" href="https://github.com/AyushTripathi1410/Car-Rental-Platform">Code</a>
             </div>
           </div>
           <div class="pb">
             <div class="demo">
-              <h4>See what an index does</h4>
-              <p>Find cars among 600 records, with and without a compound index.</p>
-              <div class="opts" id="city" role="group" aria-label="City"></div>
-              <div class="opts" id="kind" role="group" aria-label="Car type"></div>
-              <div class="opts" id="idx" role="group" aria-label="Search method">
-                <button aria-pressed="true">No index</button
-                ><button aria-pressed="false">Compound index</button>
+              <h4>Two people want the same car</h4>
+              <p>Choose how the site approves a booking, then approve both at once.</p>
+              <div class="opts" id="how" role="group" aria-label="How bookings are approved">
+                <button aria-pressed="true">Check, then save</button
+                ><button aria-pressed="false">One single step</button>
               </div>
-              <canvas
-                id="dots"
-                role="img"
-                aria-label="600 dots, one for each record. Checked records light up."
-              ></canvas>
-              <p class="big" id="cost" aria-live="polite"></p>
-              <p class="fine">
-                This shows the idea with made-up records. It isn't a benchmark of my project.
-              </p>
+              <div class="opts"><button id="both">Approve both at once</button></div>
+              <div class="verd" style="margin-top: 14px" aria-live="polite">
+                <ul id="steps"></ul>
+                <div id="outcome"></div>
+              </div>
+              <p class="fine">A simulation with made-up names. My project uses the single-step way.</p>
             </div>
             <div class="tabset">
               <div class="tabs" role="tablist" aria-label="Car Rental Platform">
-                <button>Overview</button><button>What I built</button><button>Tech stack</button>
+                <button>Overview</button><button>How it works</button><button>Tech stack</button
+                ><button>Decisions</button>
               </div>
               <div class="pane">
                 <p>
-                  I built this in 2024 to cover a rental business from login to payment. JWT authentication
-                  and role-based access control decide who can do what.
+                  Customers register, pick a car, book it and make a demo payment. The admin manages cars,
+                  users and feedback, and approves each booking.
                 </p>
                 <p>
-                  Compound indexes and query optimisation in MongoDB improved database lookup response time by
-                  40%. The demo shows why: an index on two fields lets the database go straight to the
-                  matching records.
+                  It's a rebuild of an earlier PHP and MySQL version. Moving it to Node.js and MongoDB was a
+                  chance to fix real problems, such as admin pages that anyone with the link could open.
                 </p>
+                <img
+                  src="images/car-rental.webp"
+                  width="1280"
+                  height="680"
+                  loading="lazy"
+                  alt="Home page of the car rental website with a login form"
+                />
               </div>
               <div class="pane">
-                <ul>
-                  <li><b>Login</b>JWT authentication with session handling.</li>
-                  <li><b>Access</b>Role-based access control.</li>
+                <ol>
                   <li>
-                    <b>APIs</b>RESTful APIs, designed with OOP principles, for bookings, inventory updates and
-                    payment gateways.
+                    <b>Register and log in</b>Customers and admins have separate logins and separate pages.
                   </li>
-                  <li><b>Database</b>Compound indexes and optimised queries.</li>
-                </ul>
+                  <li>
+                    <b>Book</b>The server checks the dates, phone number and car, and works out the price.
+                  </li>
+                  <li><b>Pay</b>A demo payment checks the card format. No money is taken.</li>
+                  <li><b>Approve</b>The admin approves, and the car is locked to that booking.</li>
+                  <li><b>Return</b>The car becomes available again.</li>
+                </ol>
               </div>
               <div class="pane">
                 <dl>
                   <div>
+                    <dt>Node.js, Express</dt>
+                    <dd>The server and JSON API</dd>
+                  </div>
+                  <div>
+                    <dt>MongoDB, Mongoose</dt>
+                    <dd>Cars, users, bookings, payments and photos</dd>
+                  </div>
+                  <div>
+                    <dt>express-session</dt>
+                    <dd>Keeps people logged in, with sessions stored in MongoDB</dd>
+                  </div>
+                  <div>
+                    <dt>bcrypt</dt>
+                    <dd>Hashes passwords</dd>
+                  </div>
+                  <div>
+                    <dt>express-rate-limit, Multer</dt>
+                    <dd>Limits wrong password attempts and handles photo uploads</dd>
+                  </div>
+                  <div>
                     <dt>HTML, CSS, JavaScript</dt>
-                    <dd>The interface</dd>
+                    <dd>The customer and admin pages</dd>
                   </div>
                   <div>
-                    <dt>Node.js, Express.js</dt>
-                    <dd>The server and REST APIs</dd>
-                  </div>
-                  <div>
-                    <dt>MongoDB</dt>
-                    <dd>The database</dd>
-                  </div>
-                  <div>
-                    <dt>JWT</dt>
-                    <dd>User authentication</dd>
+                    <dt>Node test runner, GitHub Actions</dt>
+                    <dd>Six automated tests, set to run on every push</dd>
                   </div>
                 </dl>
+              </div>
+              <div class="pane">
+                <ul>
+                  <li>
+                    <b>Take the car in one step</b>One database operation checks and reserves the car, so two
+                    approvals can't both succeed.
+                  </li>
+                  <li>
+                    <b>Check every admin action</b>The server checks for an admin login on each request, not
+                    only on the page.
+                  </li>
+                  <li>
+                    <b>Store less card data</b>Only the last four digits are kept, never the full number or
+                    CVV.
+                  </li>
+                  <li>
+                    <b>No late cancelling</b>A booking can be cancelled only before it is paid or approved.
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -589,7 +627,7 @@
     <script src="js/tabs.js"></script>
     <script src="js/merge-demo.js"></script>
     <script src="js/scanner-demo.js"></script>
-    <script src="js/index-demo.js"></script>
+    <script src="js/booking-demo.js"></script>
     <script src="js/skills.js"></script>
     <script src="js/page.js"></script>
   </body>
