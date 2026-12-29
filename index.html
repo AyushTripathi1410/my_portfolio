@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ayush Tripathi</title>
+    <meta
+      name="claude:search"
+      content="Interactive personal portfolio website of Ayush Tripathi, a final-year computer science student. Dark plum page that opens with a 3D board where visitors place walls and a graph search finds the shortest path. Each project has a small playable demo and tabs for how it works, tech stack and decisions. Also: developer portfolio, personal site, online resume."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Ayush Tripathi, full-stack developer and final-year computer science student. Playable projects, experience and contact."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Geist:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <div class="w">
+        <b>Ayush</b>
+        <div id="nav">
+          <a href="#projects">Projects</a><a href="#work">Work</a><a href="#skills">Skills</a
+          ><a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+    <header class="w">
+      <div class="hero">
+        <div>
+          <p class="hi">Hi, I'm</p>
+          <h1>Ayush Tripathi</h1>
+          <p class="lead">
+            I'm a full-stack developer who also builds AI and security tools. I'm a final-year B.Tech student
+            in computer science, and I spent six months as an engineering intern at Eightfold AI.
+          </p>
+          <div class="acts">
+            <a class="btn full" href="#projects">Play with my projects</a
+            ><a class="btn" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <div>
+          <canvas
+            id="board"
+            role="img"
+            aria-label="3D board of tiles. A search spreads from the start tile and lights the shortest path to the goal."
+          ></canvas>
+          <div class="ctl">
+            <p aria-live="polite">
+              <b id="found">Finding the shortest path</b>Tap tiles to add or remove walls.
+            </p>
+            <button class="btn" id="mix">New maze</button><button class="btn" id="wipe">Clear</button>
+          </div>
+        </div>
+      </div>
+      <ul class="stats">
+        <li><b>1000+</b>LeetCode problems solved</li>
+        <li><b>1742</b>contest rating, top 10.34% weekly</li>
+        <li><b>9.0</b>CGPA out of 10</li>
+        <li><b>50+</b>juniors mentored in DSA</li>
+      </ul>
+    </header>
+
+    <main>
+      <section class="s w" id="projects">
+        <h2>Projects you can play with</h2>
+        <p class="sub">
+          Each one has a small demo that runs right here. The tabs explain how the real thing works and what I
+          built it with.
+        </p>
+
+        <article class="pr" style="--c: var(--li)">
+          <div class="ph">
+            <div>
+              <h3>Candidate Data Transformer</h3>
+              <p>
+                The same person shows up in a spreadsheet, a resume and a hiring system, spelled three
+                different ways. My pipeline works out who is who and builds one clean profile for each.
+              </p>
+            </div>
+            <div class="acts">
+              <a class="btn full" href="https://multisource-candidate-transformer.onrender.com/">Live app</a
+              ><a class="btn" href="https://github.com/AyushTripathi1410/multisource_candidate_transformer"
+                >Code</a
+              >
+            </div>
+          </div>
+          <div class="pb">
+            <div class="demo">
+              <h4>Sort 8 records into real people</h4>
+              <p>Drag the slider to change how closely names must match.</p>
+              <label class="lab" for="cut">Names must match by <output id="pct" for="cut">85%</output></label
+              ><input id="cut" type="range" min="70" max="95" value="85" />
+              <div id="people"></div>
+              <p id="say" aria-live="polite"></p>
+              <p class="fine">A small version of the matching step, with made-up records.</p>
+            </div>
+            <div class="tabset">
+              <div class="tabs" role="tablist" aria-label="Candidate Data Transformer">
+                <button>Overview</button><button>How it works</button><button>Tech stack</button
+                ><button>Decisions</button>
+              </div>
+              <div class="pane">
+                <p>
+                  It reads JSON, CSV, PDF, Word and text files, plus public GitHub profiles. Out comes one
+                  validated JSON profile per person, with a confidence score.
+                </p>
+                <p>
+                  The hard part is deciding when two records are the same person. I link records that share an
+                  email or phone, or whose names are at least 85% alike. Union-Find then groups everything
+                  that is connected, even through a third record.
+                </p>
+                <p>
+                  38 automated tests check it. You can use it from the command line or drop files into the web
+                  app.
+                </p>
+                <img
+                  src="images/transformer.webp"
+                  width="1500"
+                  height="1000"
+                  loading="lazy"
+                  alt="The real app showing seven finished pipeline steps and one merged profile, with sample data"
+                />
+              </div>
+              <div class="pane">
+                <ol>
+                  <li><b>Detect</b>Work out what each file is.</li>
+                  <li><b>Extract</b>Read each source with its own parser.</li>
+                  <li><b>Normalize</b>Put phones, dates, countries and skills in one format.</li>
+                  <li><b>Merge</b>Join the records of the same person.</li>
+                  <li><b>Score</b>Rate confidence by how many sources agree.</li>
+                  <li><b>Project</b>Shape the output from a config file.</li>
+                  <li><b>Validate</b>Check the result against a JSON schema.</li>
+                </ol>
+              </div>
+              <div class="pane">
+                <dl>
+                  <div>
+                    <dt>Python</dt>
+                    <dd>The pipeline and command-line tool</dd>
+                  </div>
+                  <div>
+                    <dt>Flask, Gunicorn</dt>
+                    <dd>The web app and upload API</dd>
+                  </div>
+                  <div>
+                    <dt>pdfplumber, python-docx</dt>
+                    <dd>Read PDF and Word resumes</dd>
+                  </div>
+                  <div>
+                    <dt>thefuzz, Levenshtein</dt>
+                    <dd>Measure how alike two names are</dd>
+                  </div>
+                  <div>
+                    <dt>phonenumbers, dateutil, pycountry</dt>
+                    <dd>Standardise phones, dates and countries</dd>
+                  </div>
+                  <div>
+                    <dt>GitHub REST API, JSON Schema, Pytest</dt>
+                    <dd>Extra profile data, validation and tests</dd>
+                  </div>
+                  <div>
+                    <dt>HTML, CSS, JavaScript</dt>
+                    <dd>The drag-and-drop interface</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="pane">
+                <ul>
+                  <li>
+                    <b>The most trusted source wins</b>If job titles disagree, the hiring system beats the
+                    CSV, then the resume, then call notes.
+                  </li>
+                  <li>
+                    <b>Values can be traced</b>The output says which file a value came from and how it was
+                    read.
+                  </li>
+                  <li><b>Never guess</b>A phone number that can't be parsed is left out.</li>
+                  <li>
+                    <b>Keep going</b>A corrupted file is skipped with a warning, and the rest still runs.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pr" style="--c: var(--co)">
+          <div class="ph">
+            <div>
+              <h3>VulnScanner AI</h3>
+              <p>
+                A scanner that tests a website for security holes, shows the proof, then explains the cause
+                and the fix in plain words.
+              </p>
+            </div>
+            <div class="acts">
+              <a class="btn full" href="https://ai-vuln-scanner-dun.vercel.app/">Live app</a
+              ><a class="btn" href="https://github.com/AyushTripathi1410/ai-vuln-scanner">Code</a>
+            </div>
+          </div>
+          <div class="pb">
+            <div class="demo">
+              <h4>Test a pretend website</h4>
+              <p>Pick an input, then switch the site from vulnerable to fixed.</p>
+              <div class="opts" id="atk" role="group" aria-label="Input to send">
+                <button aria-pressed="true">SQL injection</button><button aria-pressed="false">Script</button
+                ><button aria-pressed="false">File path</button
+                ><button aria-pressed="false">Trick the chatbot</button
+                ><button aria-pressed="false">Normal input</button>
+              </div>
+              <div class="opts" id="mode" role="group" aria-label="Website version">
+                <button aria-pressed="true">Vulnerable site</button
+                ><button aria-pressed="false">Fixed site</button>
+              </div>
+              <div class="site">
+                <div><span>Sent</span><code id="sent"></code></div>
+                <div><span>Website replied</span><code id="reply"></code></div>
+              </div>
+              <div class="verd" aria-live="polite">
+                <ul id="checks"></ul>
+                <div id="verdict"></div>
+              </div>
+              <p class="fine">
+                Nothing leaves this page. The replies are made up, but the checks really run on them. The real
+                scanner adds a machine learning model.
+              </p>
+            </div>
+            <div class="tabset">
+              <div class="tabs" role="tablist" aria-label="VulnScanner AI">
+                <button>Overview</button><button>How it works</button><button>Tech stack</button
+                ><button>Decisions</button>
+              </div>
+              <div class="pane">
+                <p>
+                  It looks for four things: SQL injection, cross-site scripting, prompt injection in chatbots,
+                  and leaked data.
+                </p>
+                <p>
+                  Every response is checked in three ways: a machine learning model, a set of regex rules, and
+                  a test for input that comes back unescaped. The most confident check decides the result.
+                </p>
+                <p>
+                  On my own deliberately vulnerable test app, it checked 6 pages and 4 forms and reported 12
+                  issues. The model learned from sample data I generated, so it's a learning tool, not a
+                  professional audit.
+                </p>
+                <img
+                  src="images/scanner.webp"
+                  width="1500"
+                  height="1000"
+                  loading="lazy"
+                  alt="The real app showing 12 vulnerabilities and a high risk score on a test site"
+                />
+              </div>
+              <div class="pane">
+                <ol>
+                  <li>
+                    <b>Crawl</b>Follow links, try common paths, and collect forms and chatbot addresses.
+                  </li>
+                  <li><b>Test</b>Send known attack strings to each field and chatbot.</li>
+                  <li><b>Classify</b>Run the three checks on every response.</li>
+                  <li><b>Explain</b>Ask Llama 3.1 for the impact, the cause and a code fix.</li>
+                  <li><b>Report</b>Show a risk score and create a report to download.</li>
+                </ol>
+              </div>
+              <div class="pane">
+                <dl>
+                  <div>
+                    <dt>Python, Flask, Gunicorn</dt>
+                    <dd>The backend and scan API</dd>
+                  </div>
+                  <div>
+                    <dt>Requests, BeautifulSoup</dt>
+                    <dd>Crawl pages and find forms</dd>
+                  </div>
+                  <div>
+                    <dt>scikit-learn</dt>
+                    <dd>Random Forest with 150 trees on TF-IDF text features</dd>
+                  </div>
+                  <div>
+                    <dt>pandas, NumPy</dt>
+                    <dd>Prepare the training data</dd>
+                  </div>
+                  <div>
+                    <dt>Llama 3.1 8B on SambaNova</dt>
+                    <dd>Writes the explanations and fixes</dd>
+                  </div>
+                  <div>
+                    <dt>Server-sent events</dt>
+                    <dd>Stream the scan log live</dd>
+                  </div>
+                  <div>
+                    <dt>JavaScript, Vercel</dt>
+                    <dd>The interface and the hosting</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="pane">
+                <ul>
+                  <li>
+                    <b>Judge the reply, not the attack</b>The model reads what the server sends back, because
+                    that's where a leak shows.
+                  </li>
+                  <li>
+                    <b>Show progress live</b>Each log line streams in, so a long scan never looks stuck.
+                  </li>
+                  <li>
+                    <b>Work without the AI</b>If the Llama API is down, built-in explanations take over.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pr" style="--c: var(--sk)">
+          <div class="ph">
+            <div>
+              <h3>Car Rental Platform</h3>
+              <p>
+                A full-stack rental platform with secure login, booking, inventory and payment APIs, and
+                database queries tuned for speed.
+              </p>
+            </div>
+          </div>
+          <div class="pb">
+            <div class="demo">
+              <h4>See what an index does</h4>
+              <p>Find cars among 600 records, with and without a compound index.</p>
+              <div class="opts" id="city" role="group" aria-label="City"></div>
+              <div class="opts" id="kind" role="group" aria-label="Car type"></div>
+              <div class="opts" id="idx" role="group" aria-label="Search method">
+                <button aria-pressed="true">No index</button
+                ><button aria-pressed="false">Compound index</button>
+              </div>
+              <canvas
+                id="dots"
+                role="img"
+                aria-label="600 dots, one for each record. Checked records light up."
+              ></canvas>
+              <p class="big" id="cost" aria-live="polite"></p>
+              <p class="fine">
+                This shows the idea with made-up records. It isn't a benchmark of my project.
+              </p>
+            </div>
+            <div class="tabset">
+              <div class="tabs" role="tablist" aria-label="Car Rental Platform">
+                <button>Overview</button><button>What I built</button><button>Tech stack</button>
+              </div>
+              <div class="pane">
+                <p>
+                  I built this in 2024 to cover a rental business from login to payment. JWT authentication
+                  and role-based access control decide who can do what.
+                </p>
+                <p>
+                  Compound indexes and query optimisation in MongoDB improved database lookup response time by
+                  40%. The demo shows why: an index on two fields lets the database go straight to the
+                  matching records.
+                </p>
+              </div>
+              <div class="pane">
+                <ul>
+                  <li><b>Login</b>JWT authentication with session handling.</li>
+                  <li><b>Access</b>Role-based access control.</li>
+                  <li>
+                    <b>APIs</b>RESTful APIs, designed with OOP principles, for bookings, inventory updates and
+                    payment gateways.
+                  </li>
+                  <li><b>Database</b>Compound indexes and optimised queries.</li>
+                </ul>
+              </div>
+              <div class="pane">
+                <dl>
+                  <div>
+                    <dt>HTML, CSS, JavaScript</dt>
+                    <dd>The interface</dd>
+                  </div>
+                  <div>
+                    <dt>Node.js, Express.js</dt>
+                    <dd>The server and REST APIs</dd>
+                  </div>
+                  <div>
+                    <dt>MongoDB</dt>
+                    <dd>The database</dd>
+                  </div>
+                  <div>
+                    <dt>JWT</dt>
+                    <dd>User authentication</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="s w" id="work">
+        <h2>Where I've worked and studied</h2>
+        <article class="job8">
+          <div>
+            <h3>Eightfold AI</h3>
+            <p class="r">Engineering intern, Bangalore<br />July to December 2026</p>
+            <p>
+              I worked full stack on Resource Management, the Eightfold product that helps companies put the
+              right people on the right projects. I built features from the API up to the screen, tested them,
+              and made sure everyone could use them.
+            </p>
+            <ul class="used8" aria-label="Tools I use at Eightfold AI">
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>SCSS</li>
+              <li>Python</li>
+              <li>Flask</li>
+              <li>REST APIs</li>
+              <li>Solr</li>
+              <li>LLMs</li>
+              <li>MCP</li>
+              <li>Jest</li>
+              <li>pytest</li>
+              <li>Playwright</li>
+              <li>AWS EC2</li>
+              <li>Git</li>
+              <li>Jira</li>
+            </ul>
+          </div>
+          <div class="day">
+            <p class="dayh">What I've worked on</p>
+            <div class="tabset">
+              <div class="tabs" role="tablist" aria-label="My work at Eightfold AI">
+                <button>Features</button><button>AI agents</button><button>APIs</button
+                ><button>Accessibility</button><button>Testing</button>
+              </div>
+              <div class="pane">
+                <ul>
+                  <li>
+                    <b>Staffing strategies</b>Helping managers compare ways to staff a project, based on
+                    people's skills and availability. I worked on the matching logic and the interface.
+                  </li>
+                  <li>
+                    <b>Comments on projects and programs</b>Teams can discuss work where it happens, and see
+                    when there's something new. I worked on the backend, the API and the interface.
+                  </li>
+                  <li>
+                    <b>Filters, search and sorting</b>Custom filters, one panel for all of them, and links
+                    that remember what you picked.
+                  </li>
+                  <li><b>Notes on people's profiles</b>Notes with access rules, filters and bulk delete.</li>
+                  <li><b>Project history</b>Clearer cards and forms for a person's past projects.</li>
+                  <li>
+                    <b>Bookings and capacity</b>Booking checks that handle part-time staff, and capacity
+                    charts that are easier to read.
+                  </li>
+                </ul>
+              </div>
+              <div class="pane">
+                <p>I worked with a small team on AI agents that use large language models.</p>
+                <ul>
+                  <li>
+                    <b>Tools for the agent</b>I defined what it can look up and do, using the Model Context
+                    Protocol (MCP).
+                  </li>
+                  <li>
+                    <b>Prompts and answers</b>I tuned prompts and shaped replies, so people see clear names
+                    and results, not raw data.
+                  </li>
+                  <li>
+                    <b>Scoring and chat panel</b>I wrote matching logic in Python and built the chat panel in
+                    React.
+                  </li>
+                  <li>
+                    <b>AI-written text</b>I also worked on a feature where AI writes descriptions in the
+                    user's own language.
+                  </li>
+                </ul>
+              </div>
+              <div class="pane">
+                <ul>
+                  <li>
+                    <b>Python services</b>Flask endpoints and the service code behind them, from new features
+                    to bug fixes.
+                  </li>
+                  <li>
+                    <b>Public REST APIs</b>New endpoints and filters, with documentation other developers can
+                    follow.
+                  </li>
+                  <li>
+                    <b>Solr</b>New fields in the search schema, indexing, and turning a user's filters into
+                    search queries.
+                  </li>
+                  <li><b>Usage analytics</b>Events that show the team how a new feature is being used.</li>
+                </ul>
+              </div>
+              <div class="pane">
+                <p>
+                  A large part of my work was making the product usable for people who rely on a keyboard, a
+                  screen reader or a very large zoom.
+                </p>
+                <ul>
+                  <li>
+                    <b>Screen readers</b>Clear names for controls, and spoken reasons when a date can't be
+                    picked.
+                  </li>
+                  <li>
+                    <b>Keyboard focus</b>Focus moves into a panel when it opens and stays in a sensible place
+                    after saving.
+                  </li>
+                  <li><b>Zoom and small screens</b>Layouts that hold together at 400% zoom and on phones.</li>
+                </ul>
+              </div>
+              <div class="pane">
+                <ul>
+                  <li>
+                    <b>End-to-end tests</b>Playwright tests that click through whole features, built with page
+                    objects.
+                  </li>
+                  <li>
+                    <b>Unit tests</b>Jest and React Testing Library on the frontend, pytest on the backend.
+                  </li>
+                  <li>
+                    <b>Careful releases</b>Larger changes go out behind feature switches, so they can be
+                    turned on step by step.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+        <ul class="jobs">
+          <li>
+            <h3>Cisco (AICTE)</h3>
+            <p class="r">Virtual cybersecurity intern<br />June to August 2025</p>
+            <p>
+              I learned how networks are attacked and defended. I worked with firewalls, VPNs and secure
+              routing, assessed vulnerabilities, and ran labs in packet inspection, intrusion detection and
+              security hardening with Cisco tools.
+            </p>
+          </li>
+          <li>
+            <h3>G.L. Bajaj Institute of Technology and Management</h3>
+            <p class="r">B.Tech in computer science, Greater Noida<br />2023 to 2027</p>
+            <p>
+              I'm in my final year. My CGPA is 9.0 out of 10, and I was the college topper in first year. I've
+              solved 1600+ problems across coding platforms, I join hackathons, and I mentor juniors who are
+              starting out.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <section class="s w" id="skills">
+        <h2>Skills, and where I've used them</h2>
+        <p class="sub">Pick a skill to see the work behind it.</p>
+        <div class="skb">
+          <div id="chips" role="group" aria-label="Skills"></div>
+          <div id="used" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="w">
+        <div>
+          <h2>Let's talk</h2>
+          <p>Have a role, a project or a hard bug? Call or write to me.</p>
+        </div>
+        <div>
+          <div class="row">
+            <a href="tel:+918287478170">+91 82874 78170</a
+            ><button class="btn" data-copy="+918287478170">Copy number</button>
+          </div>
+          <div class="row">
+            <a href="mailto:tripathiayush998@gmail.com">tripathiayush998@gmail.com</a
+            ><button class="btn" data-copy="tripathiayush998@gmail.com">Copy email</button>
+          </div>
+          <div class="acts">
+            <a class="btn" href="https://www.linkedin.com/in/ayush-tripathi-b889b22a6/">LinkedIn</a
+            ><a class="btn" href="https://github.com/AyushTripathi1410">GitHub</a
+            ><a class="btn" href="https://leetcode.com/u/ayushtripathi14/">LeetCode</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/merge-demo.js"></script>
+    <script src="js/scanner-demo.js"></script>
+    <script src="js/index-demo.js"></script>
+    <script src="js/skills.js"></script>
+    <script src="js/page.js"></script>
+  </body>
+</html>
